@@ -59,6 +59,7 @@ range-day/
 ├── css/style.css               all styles, light and dark themes
 ├── js/config.js                the Supabase URL and key (online scores)
 ├── js/game.js                  game logic, sound, saving, online sync
+├── supabase/schema.sql         run once in Supabase to create the database
 └── images/screenshots/           the images used in this README
 ```
 
