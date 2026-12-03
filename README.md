@@ -103,5 +103,4 @@ The whole game session (phase, timers, remaining time, lives, score, streak, the
 Switching tabs still pauses the game, but a refresh does not leave it paused. The few hundred milliseconds the browser spends reloading are not counted against you. Your settings, theme, chosen page, leaderboard filters, history and any results waiting to upload also survive a refresh.
 
 ## Limits to know
-- A determined player could send a fake score straight to the API using the public key. The database checks stop impossible values but cannot prove that a game was really played. A competition with prizes would need sign-in and server-side checks.
 - Usernames are not reserved, so anyone can type any name.
