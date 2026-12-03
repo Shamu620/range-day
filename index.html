@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Range Day Aim Trainer</title>
+<script>try{var p=JSON.parse(localStorage.getItem('aim.prefs')||'{}');if(p.theme==='light')document.documentElement.classList.add('light')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#play">
+    <svg width="34" height="34" viewBox="-52 -52 104 104" aria-hidden="true"><circle r="50" fill="#efe3cf" stroke="#2a211b" stroke-width="2"/><circle r="36" fill="#2a211b"/><circle r="22" fill="#ff6b2c"/><circle r="9" fill="#f2b84b"/></svg>
+    <h1>Range Day</h1>
+  </a>
+  <nav class="nav" aria-label="Pages">
+    <a href="#play">Play</a><a href="#setup">Setup</a><a href="#stats">Stats</a><a href="#history">History</a><a href="#guide">Guide</a>
+  </nav>
+  <div class="tools">
+    <button class="sbtn" data-act="theme" id="themeBtn"></button>
+    <button class="sbtn" data-act="sound" id="sndBtn"></button>
+  </div>
+</header>
+
+<main>
+  <!-- ================= PLAY ================= -->
+  <section class="view" id="v-play" aria-label="Firing lane">
+    <div class="arena" id="arena">
+      <div class="floor"></div>
+      <svg class="demo" id="demo" viewBox="-56 -56 112 112" aria-hidden="true"><use href="#tface"/></svg>
+      <div class="tgt" id="tgt" hidden>
+        <svg class="lt" id="lt" viewBox="-60 -60 120 120"><circle r="56" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg>
+        <svg class="face" viewBox="-56 -56 112 112"><use href="#tface"/></svg>
+      </div>
+      <div class="vig"></div>
+      <div class="xh" id="xh"><i class="l t"></i><i class="l b"></i><i class="lf"></i><i class="rt"></i><i class="dot"></i><i class="ring"></i></div>
+
+      <div class="hud" id="hud" hidden>
+        <div class="hl"><span class="tag" id="hMode"></span><span class="stat" id="hA"></span><span class="stat">Acc<b id="hAcc">–</b></span><span class="stat">Score<b id="hScore">0</b></span><span class="lives" id="hLives"></span></div>
+        <div class="hc"><div class="main" id="hMain">0.00</div><div class="sub" id="hSub"></div></div>
+        <div class="hr"><button class="hb" data-act="pause">Pause</button><button class="hb" data-act="restart">Restart</button><button class="hb" data-act="forfeit">Forfeit</button></div>
+      </div>
+
+      <div class="ov" id="ovIdle">
+        <div class="card">
+          <h2>Step up to the line</h2>
+          <p id="idleSum"></p>
+          <button class="btn wide" data-act="start">Start session</button>
+          <div class="keys"><kbd>Enter</kbd> start · <kbd>Esc</kbd> pause · <kbd>R</kbd> restart · Change the mode or difficulty on the <a href="#setup">Setup</a> page.</div>
+        </div>
+      </div>
+      <div class="ov clear" id="ovCount" hidden><div class="cdn" id="cdn">3</div></div>
+      <div class="ov" id="ovPause" hidden>
+        <div class="card">
+          <h2 id="pTitle">Paused</h2>
+          <p id="pSum"></p>
+          <div class="row"><button class="btn" data-act="resume">Resume</button><button class="btn ghost" data-act="restart">Restart</button><button class="btn ghost" data-act="forfeit">Forfeit</button></div>
+        </div>
+      </div>
+      <div class="ov" id="ovOver" hidden><div class="card" id="overCard"></div></div>
+    </div>
+    <div class="panel pbar">
+      <div class="who" id="pbarWho"></div>
+      <a class="btn ghost" href="#setup">Change setup</a>
+    </div>
+  </section>
+
+  <!-- ================= SETUP ================= -->
+  <section class="view" id="v-setup" hidden>
+    <h2 class="ptitle">Session setup</h2>
+    <p class="lead">Choose who is shooting, the mode and the difficulty. Your choices are remembered for next time.</p>
+    <div class="cols">
+      <div class="panel pad">
+        <p class="lockmsg" id="lockMsg" hidden>A session is in progress. Finish or forfeit it on the Play page to change these settings.</p>
+        <fieldset id="setup">
+          <label class="lbl" for="user">Shooter name</label>
+          <input class="inp" id="user" maxlength="16" autocomplete="nickname" placeholder="Enter a username">
+          <div class="err" id="uErr"></div>
+          <span class="lbl">Game mode</span>
+          <div class="modes" id="modes"></div>
+          <span class="lbl">Difficulty</span>
+          <div class="seg" id="diffs"></div>
+          <span class="lbl">Crosshair style</span>
+          <div class="xopts" id="xStyle"></div>
+          <span class="lbl">Crosshair colour</span>
+          <div class="xopts" id="xColor"></div>
+        </fieldset>
+      </div>
+      <div class="side">
+        <div class="pv" aria-hidden="true">
+          <svg id="pvT" viewBox="-56 -56 112 112"><use href="#tface"/></svg>
+          <div class="vig"></div>
+          <div class="xh" id="pvX"><i class="l t"></i><i class="l b"></i><i class="lf"></i><i class="rt"></i><i class="dot"></i><i class="ring"></i></div>
+          <small>Target shown at true size</small>
+        </div>
+        <div class="panel pad">
+          <h3 id="specTitle"></h3>
+          <p class="note" id="specBest"></p>
+          <dl class="spec" id="spec"></dl>
+          <div style="margin-top:18px"><button class="btn wide" data-act="start" type="button">Start session</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="view" id="v-stats" hidden>
+    <div class="row" style="justify-content:space-between;align-items:end;margin-bottom:16px">
+      <div><h2 class="ptitle">Stats</h2><p class="lead" style="margin:0" id="statsLead"></p></div>
+      <div class="row"><span class="net" id="netStats"></span><button class="sbtn" data-act="sync">Refresh</button></div>
+    </div>
+    <div class="grid3">
+      <div class="panel pad">
+        <h3>Leaderboard</h3><p class="note" id="lbNote"></p>
+        <div class="filters"><select class="sel" id="lbMode" aria-label="Leaderboard mode"></select><select class="sel" id="lbDiff" aria-label="Leaderboard difficulty"></select></div>
+        <div id="lb"></div>
+      </div>
+      <div class="panel pad"><h3>Top shooters</h3><p class="note" id="topNote"></p><div id="top"></div></div>
+      <div class="panel pad"><h3>Personal bests</h3><p class="note" id="pbNote"></p><div class="scroll" id="pbs"></div></div>
+      <div class="panel pad"><h3>Your career</h3><p class="note">Every session you have played on this device.</p><div class="tot" id="tot"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= HISTORY ================= -->
+  <section class="view" id="v-history" hidden>
+    <div class="row" style="justify-content:space-between;align-items:end;margin-bottom:16px">
+      <div><h2 class="ptitle">History</h2><p class="lead" style="margin:0">Live results from everyone, and your own sessions on this device.</p></div>
+      <div class="row"><span class="net" id="netHist"></span><button class="sbtn" data-act="sync">Refresh</button></div>
+    </div>
+    <div class="panel pad" style="margin-bottom:20px"><h3>Live feed</h3><p class="note" id="feedNote"></p><div id="feed"></div></div>
+    <div class="panel pad">
+      <div class="row" style="justify-content:space-between;align-items:start"><div><h3>Your sessions</h3><p class="note">Your 30 most recent sessions on this device, newest first. Clearing them does not remove anything already posted online.</p></div><button class="sbtn" data-act="clear" id="clrBtn">Clear my history</button></div>
+      <div id="hist"></div>
+    </div>
+  </section>
+
+  <!-- ================= GUIDE ================= -->
+  <section class="view" id="v-guide" hidden>
+    <h2 class="ptitle">How to play</h2>
+    <p class="lead">Click or tap the paper target as quickly and as close to the centre as you can. Speed wins sessions; precision wins points.</p>
+    <div class="guide">
+      <div class="panel"><h3>Game modes</h3><div id="gModes"></div></div>
+      <div class="panel">
+        <h3>Scoring</h3>
+        <div class="rings">
+          <svg viewBox="-56 -56 112 112" aria-label="Target rings scored 6 to 10"><use href="#tface"/></svg>
+          <div><p>The rings score <b>10</b> at the centre down to <b>6</b> at the edge. Points = ring × the difficulty multiplier, plus 5% for each hit in your current streak (up to +100%).</p></div>
+        </div>
+        <ul>
+          <li><b>Accuracy</b>: hits ÷ shots fired.</li>
+          <li><b>Precision</b>: how close your hits land to the centre (100% is dead centre).</li>
+          <li><b>Reaction</b>: time from a target appearing to you hitting it.</li>
+        </ul>
+      </div>
+      <div class="panel"><h3>Difficulty</h3><div class="scroll" id="gDiff"></div></div>
+      <div class="panel">
+        <h3>Controls and saving</h3>
+        <ul>
+          <li><kbd>Enter</kbd> or <kbd>Space</kbd> start a session.</li>
+          <li><kbd>Esc</kbd> or <kbd>P</kbd> pause and resume; <kbd>R</kbd> restart.</li>
+          <li>Leaving the Play page or switching tabs pauses the game.</li>
+          <li>Refreshing the page never changes your game: a session carries on exactly where it was, and a results screen stays on screen.</li>
+          <li>Finished sessions are posted to the shared online leaderboard (when it is connected), so everyone can see everyone's results. If you are offline they wait and upload later.</li>
+          <li>Use the buttons at the top right to switch between light and dark, and to turn sound on or off.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="foot">Range Day</footer>
+
+<!-- shared target drawing, reused everywhere with <use href="#tface"> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="sheen" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient>
+    <g id="tface">
+      <circle r="50" fill="#efe3cf" stroke="#2a211b" stroke-width="1.4"/>
+      <circle r="40" fill="#efe3cf" stroke="#2a211b" stroke-width="1"/>
+      <circle r="30" fill="#2a211b"/>
+      <circle r="20" fill="#e2541b" stroke="#efe3cf" stroke-width=".8"/>
+      <circle r="10" fill="#f2b84b" stroke="#2a211b" stroke-width=".8"/>
+      <path d="M-3.5 0H3.5M0-3.5V3.5" stroke="#2a211b" stroke-width="1.3"/>
+      <g font-family="Barlow Condensed,sans-serif" font-size="6.5" font-weight="700" text-anchor="middle" dominant-baseline="central">
+        <text x="-45" fill="#2a211b">6</text><text x="45" fill="#2a211b">6</text><text x="-35" fill="#2a211b">7</text><text x="35" fill="#2a211b">7</text>
+        <text x="-25" fill="#efe3cf">8</text><text x="25" fill="#efe3cf">8</text><text x="-15" fill="#efe3cf">9</text><text x="15" fill="#efe3cf">9</text>
+      </g>
+      <circle r="50" fill="url(#sheen)"/>
+    </g>
+  </defs>
+</svg>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="js/config.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
