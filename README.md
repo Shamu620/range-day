@@ -7,7 +7,7 @@ An aim trainer with Take-Out, Agility and Endless modes, three difficulty levels
 ## Screenshots
 
 ### 1. Guide: how to play
-![Guide page showing game modes, scoring rings and the difficulty table](images/screenshots/01-guide.png)
+![Guide page showing game modes, scoring rings and the difficulty table](images/01-guide.png)
 
 The **Guide** page explains everything a new player needs before shooting:
 - **Game modes**: what each of Take-Out, Agility and Endless asks of you.
@@ -16,14 +16,14 @@ The **Guide** page explains everything a new player needs before shooting:
 - **Controls and saving**: keyboard shortcuts, automatic pausing, and how results are saved and shared.
 
 ### 2. History: live feed and your sessions
-![History page with the live feed from all players and the player's own sessions](images/screenshots/02-history.png)
+![History page with the live feed from all players and the player's own sessions](images/02-history.png)
 
 The **History** page has two tables:
 - **Live feed**: the 30 latest sessions from *every* player, loaded from the Supabase database and refreshed every 20 seconds. Your own rows are highlighted in gold. The green **Live** badge shows the connection is working and when it last updated.
 - **Your sessions**: your 30 most recent games on this device, with date, mode, difficulty, result, hits, misses, accuracy, precision, average time per target and score. **Clear my history** removes them from this device only; results already posted online stay.
 
 ### 3. Stats: leaderboard, top shooters and personal bests
-![Stats page with the leaderboard, top shooters, personal bests and career totals](images/screenshots/03-stats.png)
+![Stats page with the leaderboard, top shooters, personal bests and career totals](images/03-stats.png)
 
 The **Stats** page brings the competition together:
 - **Leaderboard**: the top 10 runs from all players for any mode and difficulty you pick from the two menus. Take-Out is ranked by fastest time; Agility and Endless by most targets hit. A small **you** tag marks your own entries.
@@ -32,7 +32,7 @@ The **Stats** page brings the competition together:
 - **Your career**: lifetime totals on this device: sessions, targets hit, accuracy, bullseyes, shots fired and time spent on the range.
 
 ### 4. Setup: choose how you want to play
-![Setup page with name, game mode, difficulty, crosshair options and a live preview](images/screenshots/04-setup.png)
+![Setup page with name, game mode, difficulty, crosshair options and a live preview](images/04-setup.png)
 
 On the **Setup** page you:
 - enter your **shooter name**, which appears on the leaderboards;
@@ -42,7 +42,7 @@ On the **Setup** page you:
 On the right, a **preview** shows the target at its true size with your crosshair on it, and a summary card lists the exact rules for your choice (targets, miss penalty, target size, movement, points) and your best score for that setup. **Start session** takes you straight to the firing lane. Your choices are remembered for next time.
 
 ### 5. Play: the results screen
-![Results screen after a Take-Out session with time, personal best badge and detailed stats](images/screenshots/05-results.png)
+![Results screen after a Take-Out session with time, personal best badge and detailed stats](images/05-results.png)
 
 When a session ends, the **Play** page shows the results:
 - the **headline result** in large gold figures: the total time for Take-Out, or targets hit for Agility and Endless, with the average time per target underneath;
@@ -60,7 +60,7 @@ range-day/
 ├── js/config.js                the Supabase URL and key (online scores)
 ├── js/game.js                  game logic, sound, saving, online sync
 ├── supabase/schema.sql         run once in Supabase to create the database
-└── images/screenshots/           the images used in this README
+└── images/                     the screenshots used in this README
 ```
 
 ## Run it locally (VS Code)
