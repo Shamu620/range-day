@@ -228,6 +228,8 @@ function renderName(){
       <button class="btn" type="button" data-act="claim" id="claimBtn">Claim name</button></div>
       <div class="err" id="uErr" role="alert"></div>
       <p class="hint">3 to 16 letters (A–Z), no numbers, spaces or symbols. Once claimed, your name is locked and nobody else can use it.</p>
+      <div class="pidline"><span>Your player ID</span><code>${esc(pid)}</code><button class="sbtn" type="button" data-act="copypid" id="pidBtn">Copy</button></div>
+      <p class="hint">Played before the update on another device or browser? Send this ID to the game's admin so your old results can be moved to you.</p>
       ${cloud.enabled?`<details class="restore"><summary>Already have a name on another device?</summary>
         <div class="restore-in"><input class="inp" id="rName" maxlength="16" placeholder="Your shooter name" spellcheck="false">
         <input class="inp" id="rCode" maxlength="39" placeholder="Recovery code, e.g. 1A2B-3C4D-…" spellcheck="false" autocomplete="off">
@@ -728,7 +730,7 @@ const act={
     catch(e){res='offline'}
     b.disabled=false;b.textContent='Claim name';
     if(res==='ok'){setClaim(name);toast(`Name claimed and locked: <b>${esc(name)}</b>`)}
-    else if(res==='taken'){nameErr(`"${name}" is already taken. Please choose another name.`);u.select()}
+    else if(res==='taken'){nameErr(`"${name}" is already taken. Please choose another name. If it's your name from before the update, copy your player ID below and send it to the game's admin.`);u.select()}
     else if(res==='invalid')nameErr('Only letters A–Z are allowed (3 to 16 letters).');
     else if(res==='locked')nameErr('This device already holds a different name. Use "Already have a name?" below to restore it.');
     else nameErr('Could not reach the server to check the name. Check your connection and try again.');
@@ -750,6 +752,9 @@ const act={
   copycode(){const b=$('#copyBtn');
     (navigator.clipboard?navigator.clipboard.writeText(codeOf(secret)):Promise.reject()).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1600)})
     .catch(()=>{act.showcode();const r=document.createRange();r.selectNodeContents($('#codeTxt'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Press Ctrl+C'})},
+  copypid(){const b=$('#pidBtn');
+    (navigator.clipboard?navigator.clipboard.writeText(pid):Promise.reject()).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1600)})
+    .catch(()=>{const r=document.createRange();r.selectNodeContents(document.querySelector('.pidline code'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Selected: copy it'})},
   pause(){S&&S.phase==='paused'?resume():pause()},
   resume,
   restart(){if(!S)return;prefs.mode=S.mode;prefs.diff=S.diff;savePrefs();renderSetup();go('play');newSession()},
