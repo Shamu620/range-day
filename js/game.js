@@ -33,6 +33,15 @@ const XC=[['orange','#ff6b2c'],['cream','#f3e9dc'],['gold','#f2b84b'],['red','#e
 const VIEWS=['play','setup','stats','awards','history','guide'];
 const NAME_RE=/^[A-Za-z]{3,16}$/;
 
+/* Season reset: when the admin wipes the database, they raise SEASON in config.js. Every browser then
+   clears its own saved copy of the old season (claimed name, history, badges, cache, unsent results,
+   a session in progress), so every player starts afresh. Settings such as theme and sound are kept. */
+{const season=+((window.RANGE_CONFIG||{}).SEASON)||1;
+ if((store.get('aim.season',1))!==season){
+   for(const k of['aim.claim','aim.history','aim.global','aim.outbox','aim.badgeDates','aim.session'])store.del(k);
+   const p=store.get('aim.prefs',null);if(p){delete p.user;store.set('aim.prefs',p)}
+   store.set('aim.season',season);
+ }}
 let prefs=Object.assign({user:'',mode:'takeout',diff:'normal',sound:true,vol:80,xs:'cross',xc:'orange',theme:'dark'},store.get('aim.prefs',{}));
 if(!MODES[prefs.mode])prefs.mode='takeout';
 if(!DIFF[prefs.diff])prefs.diff='normal';
@@ -86,6 +95,11 @@ const cloud={
         try{res=await this.rpc('submit_session',{p_secret:secret,p_row:this.outbox[0]})}
         catch(e){if(e.status>=400&&e.status<500&&e.status!==408&&e.status!==429)res='invalid';else throw e}
         if(res==='rate_limited')throw new Error('rate limited');
+        if(res==='unauthorised'){   // the server no longer knows this name (for example after a reset): claim again
+          claim=null;store.del('aim.claim');renderName();renderRecords();renderAwards();
+          toast('Please claim your shooter name again on the Setup page.');
+          this.outbox=[];store.set('aim.outbox',this.outbox);break;
+        }
         if(res!=='ok')console.warn('Range Day: result not accepted ('+res+')',this.outbox[0]);
         this.outbox.shift();store.set('aim.outbox',this.outbox);
       }

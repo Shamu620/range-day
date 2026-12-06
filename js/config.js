@@ -6,5 +6,6 @@
    only let visitors ADD and READ results, never edit or delete them. */
 window.RANGE_CONFIG = {
   SUPABASE_URL: 'https://jcbydqwphzlxzrgzopwz.supabase.co', // e.g. 'https://abcdefghijkl.supabase.co'
-  SUPABASE_ANON_KEY: 'sb_publishable_bfzF6GnRXXBBjMkS2O-Vng_nu93-33J'    // e.g. 'eyJhbGciOi...'
+  SUPABASE_ANON_KEY: 'sb_publishable_bfzF6GnRXXBBjMkS2O-Vng_nu93-33J',    // e.g. 'eyJhbGciOi...'
+  SEASON: 2
 };

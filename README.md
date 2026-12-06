@@ -194,6 +194,16 @@ Without a Supabase project, the game still works fully, with scores kept on each
    > ⚠️ Never put the **secret** / **service_role** key in this file. It skips every security rule.
 4. Reload the game. The Stats page shows a green **Live** badge once it's connected.
 
+### Starting a new season (full reset)
+1. **Optional backup:** in the SQL Editor run `select * from public.sessions;` and click **Export → CSV**.
+2. **Wipe the database** in the SQL Editor:
+   ```sql
+   truncate table public.sessions, public.usernames;
+   ```
+3. **Raise `SEASON`** in `js/config.js` (for example from `1` to `2`), then commit and push.
+
+When a player next opens the game, their browser sees the new season and clears its saved copy: their claimed name, history, badges and level. They then claim a name again. Settings such as theme, sound and crosshair are kept.
+
 ---
 
 ## Deploy
