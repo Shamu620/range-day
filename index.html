@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64'%3E%3Cdefs%3E%3ClinearGradient id='bgGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%233E2723' /%3E%3Cstop offset='100%25' stop-color='%231E110E' /%3E%3C/linearGradient%3E%3ClinearGradient id='accentGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23D97706' /%3E%3Cstop offset='100%25' stop-color='%2392400E' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='url(%23bgGrad)' stroke='%23A16207' stroke-width='2' /%3E%3Crect x='10' y='10' width='44' height='44' rx='9' fill='none' stroke='%2378350F' stroke-width='1' opacity='0.6' /%3E%3Cpath d='M21 17 H35 C41.5 17 45.5 20.8 45.5 26.8 C45.5 31.4 42.8 34.8 38.4 36.1 L46.2 47 H38.2 L31.4 37 H27.5 V47 H21 V17 Z M27.5 22.5 V31.5 H34.5 C37.4 31.5 39 29.8 39 27 C39 24.2 37.4 22.5 34.5 22.5 H27.5 Z' fill='%23FDF8F6' /%3E%3Cpolygon points='33.8,37 38.2,37 46.2,47 38.2,47' fill='url(%23accentGrad)' /%3E%3C/svg%3E">
 <title>Range Day Aim Trainer</title>
 <script>try{var p=JSON.parse(localStorage.getItem('aim.prefs')||'{}');if(p.theme==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +17,7 @@
     <h1>Range Day</h1>
   </a>
   <nav class="nav" aria-label="Pages">
-    <a href="#play">Play</a><a href="#setup">Setup</a><a href="#stats">Stats</a><a href="#history">History</a><a href="#guide">Guide</a>
+    <a href="#play">Play</a><a href="#setup">Setup</a><a href="#stats">Stats</a><a href="#awards">Awards</a><a href="#history">History</a><a href="#guide">Guide</a>
   </nav>
   <div class="tools">
     <button class="sbtn" data-act="theme" id="themeBtn"></button>
@@ -36,6 +35,7 @@
         <svg class="lt" id="lt" viewBox="-60 -60 120 120"><circle r="56" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg>
         <svg class="face" viewBox="-56 -56 112 112"><use href="#tface"/></svg>
       </div>
+      <div class="tgt nos" id="dec" hidden><svg class="face" viewBox="-56 -56 112 112"><use href="#nface"/></svg></div>
       <div class="vig"></div>
       <div class="xh" id="xh"><i class="l t"></i><i class="l b"></i><i class="lf"></i><i class="rt"></i><i class="dot"></i><i class="ring"></i></div>
 
@@ -77,9 +77,7 @@
       <div class="panel pad">
         <p class="lockmsg" id="lockMsg" hidden>A session is in progress. Finish or forfeit it on the Play page to change these settings.</p>
         <fieldset id="setup">
-          <label class="lbl" for="user">Shooter name</label>
-          <input class="inp" id="user" maxlength="16" autocomplete="nickname" placeholder="Enter a username">
-          <div class="err" id="uErr"></div>
+          <div id="nameBox"></div>
           <span class="lbl">Game mode</span>
           <div class="modes" id="modes"></div>
           <span class="lbl">Difficulty</span>
@@ -102,6 +100,7 @@
         <div class="panel pad">
           <h3 id="specTitle"></h3>
           <p class="note" id="specBest"></p>
+          <p class="devline" id="specDev"></p>
           <dl class="spec" id="spec"></dl>
           <div style="margin-top:18px"><button class="btn wide" data-act="start" type="button">Start session</button></div>
         </div>
@@ -123,19 +122,33 @@
       </div>
       <div class="panel pad"><h3>Top shooters</h3><p class="note" id="topNote"></p><div id="top"></div></div>
       <div class="panel pad"><h3>Personal bests</h3><p class="note" id="pbNote"></p><div class="scroll" id="pbs"></div></div>
-      <div class="panel pad"><h3>Your career</h3><p class="note">Every session you have played on this device.</p><div class="tot" id="tot"></div></div>
+      <div class="panel pad"><h3>Your career</h3><p class="note">Every session you have played under your name.</p><div class="tot" id="tot"></div></div>
     </div>
+  </section>
+
+  <!-- ================= AWARDS ================= -->
+  <section class="view" id="v-awards" hidden>
+    <div class="row" style="justify-content:space-between;align-items:end;margin-bottom:16px">
+      <div><h2 class="ptitle">Awards</h2><p class="lead" style="margin:0">Your level and badges, and the Hall of Champions: the best player in every mode and difficulty.</p></div>
+      <div class="row"><span class="net"></span><button class="sbtn" data-act="sync">Refresh</button></div>
+    </div>
+    <div class="panel pad lvcard" id="lvl"></div>
+    <h3 class="sect">Hall of Champions</h3>
+    <p class="note" id="hallNote"></p>
+    <div class="hall" id="hall"></div>
+    <div class="row" style="justify-content:space-between;align-items:end"><h3 class="sect">Your badges</h3><span class="note" id="badgeCount"></span></div>
+    <div class="badges" id="badges"></div>
   </section>
 
   <!-- ================= HISTORY ================= -->
   <section class="view" id="v-history" hidden>
     <div class="row" style="justify-content:space-between;align-items:end;margin-bottom:16px">
-      <div><h2 class="ptitle">History</h2><p class="lead" style="margin:0">Live results from everyone, and your own sessions on this device.</p></div>
+      <div><h2 class="ptitle">History</h2><p class="lead" style="margin:0">Live results from everyone, and your own sessions.</p></div>
       <div class="row"><span class="net" id="netHist"></span><button class="sbtn" data-act="sync">Refresh</button></div>
     </div>
     <div class="panel pad" style="margin-bottom:20px"><h3>Live feed</h3><p class="note" id="feedNote"></p><div id="feed"></div></div>
     <div class="panel pad">
-      <div class="row" style="justify-content:space-between;align-items:start"><div><h3>Your sessions</h3><p class="note">Your 30 most recent sessions on this device, newest first. Clearing them does not remove anything already posted online.</p></div><button class="sbtn" data-act="clear" id="clrBtn">Clear my history</button></div>
+      <h3>Your sessions</h3><p class="note">Your 30 most recent sessions, newest first. When online scores are on, these follow your name to any device where you restore it.</p>
       <div id="hist"></div>
     </div>
   </section>
@@ -158,10 +171,32 @@
           <li><b>Reaction</b>: time from a target appearing to you hitting it.</li>
         </ul>
       </div>
-      <div class="panel"><h3>Difficulty</h3><div class="scroll" id="gDiff"></div></div>
+      <div class="panel"><h3>Difficulty</h3><p>A mouse has to travel to each target, but a finger just lands on it. To keep things fair, targets on touch screens move faster, change direction and shrink while they wait.</p><div class="scroll" id="gDiff"></div></div>
+      <div class="panel">
+        <h3>No-shoot targets</h3>
+        <div class="rings">
+          <svg viewBox="-56 -56 112 112" aria-label="No-shoot target"><use href="#nface"/></svg>
+          <div><p>On harder settings a <b>no-shoot</b> target can appear next to the real one. Leave it alone: hitting it costs more than a miss.</p></div>
+        </div>
+        <ul>
+          <li><b>Take-Out</b>: +2 targets to clear.</li>
+          <li><b>Agility</b>: twice the normal time penalty.</li>
+          <li><b>Endless</b>: −1 life.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Levels, badges and medals</h3>
+        <ul>
+          <li><b>XP and levels</b>: every point you score is XP. Level up to earn titles, from Recruit through Cadet, Marksman, Sharpshooter, Expert and Elite to Legend.</li>
+          <li><b>Badges</b>: 23 bronze, silver and gold badges for milestones like streaks, bullseyes, flawless rounds and total targets hit. Track your progress on the Awards page.</li>
+          <li><b>Champion medals</b>: the single best player in each mode and difficulty holds its medal: <b>bronze</b> for Easy, <b>silver</b> for Normal, and a laurelled <b>gold</b> for Hard.</li>
+          <li><b>Leaderboards</b> show each player once, with their best run. All your runs stay in History.</li>
+        </ul>
+      </div>
       <div class="panel">
         <h3>Controls and saving</h3>
         <ul>
+          <li><b>Your name</b>: 3 to 16 letters, unique to you, and locked once claimed. Keep your recovery code to use your name on another device.</li>
           <li><kbd>Enter</kbd> or <kbd>Space</kbd> start a session.</li>
           <li><kbd>Esc</kbd> or <kbd>P</kbd> pause and resume; <kbd>R</kbd> restart.</li>
           <li>Leaving the Play page or switching tabs pauses the game.</li>
@@ -174,6 +209,7 @@
   </section>
 </main>
 <footer id="foot">Range Day</footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <!-- shared target drawing, reused everywhere with <use href="#tface"> -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -189,6 +225,15 @@
       <g font-family="Barlow Condensed,sans-serif" font-size="6.5" font-weight="700" text-anchor="middle" dominant-baseline="central">
         <text x="-45" fill="#2a211b">6</text><text x="45" fill="#2a211b">6</text><text x="-35" fill="#2a211b">7</text><text x="35" fill="#2a211b">7</text>
         <text x="-25" fill="#efe3cf">8</text><text x="25" fill="#efe3cf">8</text><text x="-15" fill="#efe3cf">9</text><text x="15" fill="#efe3cf">9</text>
+      </g>
+      <circle r="50" fill="url(#sheen)"/>
+    </g>
+    <g id="nface">
+      <circle r="50" fill="#efe3cf" stroke="#2a211b" stroke-width="1.4"/>
+      <circle r="41" fill="#f6eee3" stroke="#c8372d" stroke-width="8"/>
+      <path d="M-29 -29L29 29" stroke="#c8372d" stroke-width="8" stroke-linecap="round"/>
+      <g font-family="Barlow Condensed,sans-serif" font-weight="700" text-anchor="middle" fill="#2a211b">
+        <text y="-10" font-size="13">NO</text><text y="16" font-size="13">SHOOT</text>
       </g>
       <circle r="50" fill="url(#sheen)"/>
     </g>
